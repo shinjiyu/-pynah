@@ -1,0 +1,60 @@
+<view class="page">
+  <!-- Custom Nav Bar -->
+  <view class="nav-bar" style="height: {{navHeight}}px; padding-top: {{statusBarHeight}}px">
+    <view class="nav-bar__content">
+      <text class="nav-bar__title">电子八哥</text>
+    </view>
+  </view>
+
+  <!-- Category Tabs -->
+  <scroll-view class="categories" scroll-x enable-flex>
+    <view
+      wx:for="{{categories}}" wx:key="id"
+      class="category {{activeCategory === index && !showFavorites ? 'category--active' : ''}}"
+      style="{{activeCategory === index && !showFavorites ? 'color:' + item.color + ';border-bottom-color:' + item.color : ''}}"
+      data-index="{{index}}"
+      bindtap="onCategoryTap"
+    >
+      {{item.icon}} {{item.name}}
+    </view>
+    <view
+      class="category category--fav {{showFavorites ? 'category--active' : ''}}"
+      style="{{showFavorites ? 'color:#E88B8B;border-bottom-color:#E88B8B' : ''}}"
+      bindtap="onFavoriteTap"
+    >
+      ♥ 收藏
+    </view>
+  </scroll-view>
+
+  <!-- Sound List -->
+  <scroll-view class="content" scroll-y>
+    <view class="list" wx:if="{{currentSounds.length > 0}}">
+      <view class="list__item" wx:for="{{currentSounds}}" wx:key="id">
+        <sound-card
+          sound="{{item}}"
+          color="{{item.color}}"
+          playing="{{playingId === item.id}}"
+          favorited="{{favoritesMap[item.id]}}"
+          downloading="{{downloadingId === item.id}}"
+          progress="{{downloadingId === item.id ? downloadProgress : 0}}"
+          bind:play="onSoundPlay"
+          bind:togglefavorite="onSoundToggleFavorite"
+        />
+      </view>
+    </view>
+
+    <view class="empty" wx:if="{{currentSounds.length === 0 && !loading}}">
+      <text class="empty__icon">{{showFavorites ? '♥' : '🔇'}}</text>
+      <text class="empty__text">{{showFavorites ? '还没有收藏\n长按音效卡片即可收藏' : '暂无音效'}}</text>
+    </view>
+
+    <view class="loading" wx:if="{{loading}}">
+      <text class="loading__text">加载中...</text>
+    </view>
+
+    <!-- Share -->
+    <view class="share-bar" wx:if="{{!loading && currentSounds.length > 0}}">
+      <button class="share-btn" open-type="share">推荐给朋友</button>
+    </view>
+  </scroll-view>
+</view>

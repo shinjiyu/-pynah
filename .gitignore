@@ -1,0 +1,24 @@
+# Deploy scripts (may contain credentials)
+_deploy/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# WeChat Mini Program
+miniprogram/node_modules/
+miniprogram_npm/
+
+# Temp files
+*.log
+*.tmp
+
+# Original sound source files
+新三国/

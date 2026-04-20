@@ -1,0 +1,20 @@
+<view
+  class="card {{playing ? 'card--playing' : ''}} {{downloading ? 'card--downloading' : ''}}"
+  bindtap="onTap"
+  bindlongpress="onLongPress"
+  hover-class="card--hover"
+>
+  <view class="card__accent" style="background-color: {{color}}"></view>
+  <view class="card__body">
+    <text class="card__emoji">{{sound.emoji}}</text>
+    <view class="card__info">
+      <text class="card__name">{{sound.name}}</text>
+      <text wx:if="{{!downloading}}" class="card__duration">{{sound.duration}}s</text>
+      <text wx:if="{{downloading}}" class="card__dl-text">{{progress}}%</text>
+    </view>
+    <text wx:if="{{favorited && !downloading}}" class="card__fav">♥</text>
+  </view>
+  <view wx:if="{{downloading}}" class="card__progress">
+    <view class="card__progress-bar" style="width: {{progress}}%; background-color: {{color}}"></view>
+  </view>
+</view>
